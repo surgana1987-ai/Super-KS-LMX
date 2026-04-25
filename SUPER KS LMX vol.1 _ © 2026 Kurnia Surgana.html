@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<!-- saved from url=(0070)file:///C:/Users/Aero%2013/OneDrive/Desktop/kode/SUPER%20KS%20LMX.html -->
+<html lang="id"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <title>SUPER KS LMX vol.1 | © 2026 Kurnia Surgana</title>
+  <script src="./SUPER KS LMX vol.1 _ © 2026 Kurnia Surgana_files/xlsx.full.min.js.download"></script>
+  <style>
+    body { font-family: 'Segoe UI', Arial; padding: 0; margin: 0; background: #F0F9FF; }
+.navbar { background: linear-gradient(90deg, #0277BD, #26C6DA); color: white; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; }
+.navbar button { background: #01579B; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; margin-left: 10px; font-weight: 600; }
+.navbar button:hover { background: #0288D1; }
+.container { max-width: 1400px; margin: 20px auto; padding: 0 20px; }
+.card { background: white; padding: 25px; border-radius: 16px; margin-bottom: 20px; box-shadow: 0 6px 16px rgba(2,119,189,0.1); }
+.hidden { display: none!important; }
+h2 { color: #01579B; margin-top: 0; border-bottom: 2px solid #B3E5FC; padding-bottom: 10px; }
+h3 { color: #0277BD; }
+label { font-weight: 600; font-size: 14px; color: #333; display: block; margin-top: 15px; }
+input, select, button, textarea { padding: 12px; margin: 5px 0; width: 100%; box-sizing: border-box; border: 1px solid #B0BEC5; border-radius: 8px; font-size: 14px; }
+button.primary { background: #00897B; color: white; border: none; cursor: pointer; font-weight: bold; }
+button.danger { background: #E53935; color: white; border: none; cursor: pointer; }
+button.warning { background: #FB8C00; color: white; border: none; cursor: pointer; }
+button.small { padding: 6px 10px; font-size: 12px; width: auto; }
+table { width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 13px; }
+th, td { border: 1px solid #CFD8DC; padding: 10px; text-align: left; vertical-align: top; }
+th { background: #E1F5FE; color: #01579B; }
+.login-box { max-width: 400px; margin: 100px auto; text-align: center; }
+.tab { overflow: hidden; border-bottom: 1px solid #B0BEC5; margin-bottom: 20px; }
+.tab button { background: #ECEFF1; float: left; border: none; outline: none; cursor: pointer; padding: 14px 16px; width: auto; color: #37474F; }
+.tab button.active { background: #0277BD; color: white; }
+.builder-item { border: 2px dashed #B0BEC5; padding: 15px; margin: 10px 0; border-radius: 12px; background: #FAFAFA; }
+.footer { text-align: center; padding: 20px; font-size: 12px; color: #546E7A; margin-top: 40px; background: white; }
+.badge-4i { background: #F8BBD0; color: #880E4F; padding: 3px 6px; border-radius: 4px; font-size: 11px; }
+.checkbox-group { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0; }
+.checkbox-group label { font-weight: normal; margin-top: 0; display: flex; align-items: center; }
+.checkbox-group input { width: auto; margin-right: 5px; }
+.skor-kepsek { background: #FFF9C4; }
+.lmx-item { background: #E0F7FA; padding: 12px; border-radius: 8px; margin: 12px 0; border-left: 4px solid #00ACC1; }
+.lmx-q { font-weight: normal; font-size: 13px; color: #006064; margin-top: 8px; }
+.predikat-A { background: #C8E6C9; color: #1B5E20; padding: 3px 8px; border-radius: 4px; font-weight: bold; }
+.predikat-B { background: #BBDEFB; color: #0D47A1; padding: 3px 8px; border-radius: 4px; font-weight: bold; }
+.predikat-C { background: #FFE0B2; color: #E65100; padding: 3px 8px; border-radius: 4px; font-weight: bold; }
+.predikat-K { background: #FFCDD2; color: #B71C1C; padding: 3px 8px; border-radius: 4px; font-weight: bold; }
+.rujukan-4i { font-size: 12px; line-height: 1.5; }
+.rujukan-4i strong { color: #880E4F; }
+.klik-sync-text { max-width: 250px; white-space: pre-wrap; font-size: 12px; max-height: 80px; overflow-y: auto; }
+  </style>
+</head>
+<body>
+  <div class="navbar">
+    <h1 style="margin:0; font-size:20px;">📖✒️ SUPER KS LMX vol.1</h1>
+    <div>
+      <button onclick="showPage(&#39;guru&#39;)">Form Guru</button>
+      <button onclick="cekLogin()">Dashboard Kepsek</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <div id="page-login" class="card login-box hidden">
+      <h2>🔒 Dashboard SUPER KS LMX</h2>
+      <p>Khusus Kepala Sekolah</p>
+      <input type="password" id="pinKepsek" placeholder="Masukkan PIN">
+      <button class="primary" onclick="loginKepsek()">Masuk</button>
+      <p id="loginError" style="color:red;"></p>
+    </div>
+
+    <div id="page-guru" class="card">
+      <h2>FORM UTAMA - KLIK SYNC</h2>
+      <p>Refleksi ini jadi data untuk peningkatan kualitas mutu sekolah kita bersama.</p>
+      <label>NAMA LENGKAP</label><input type="text" id="g_nama">
+      <label>NIP</label><input type="text" id="g_nip" placeholder="Kosongkan jika belum ada">
+      <label>KELAS/JABATAN</label><input type="text" id="g_kelas" placeholder="Contoh: Guru Kelas 4A">
+      <label>Pilih Topik KLIK SYNC</label><select id="g_topik" onchange="renderFormGuru()"><option value="">-- Pilih Topik Review --</option><option value="1">Digitalisasi Pembelajaran</option><option value="2">Review RPP</option><option value="1777131819066">Kepribadian</option><option value="1777134877138">Intelektual</option></select>
+      <div id="formDinamisGuru"></div>
+
+      <h3>Penilaian Kepemimpinan Transformasional Digital Kepsek</h3>
+      <label><span class="badge-4i">Idealized Influence</span> Kepsek jadi teladan digital saat penilaian kinerja</label>
+      <select id="g_4i_1"><option value="1">1-Kurang</option><option value="2">2-Cukup</option><option value="3">3-Baik</option><option value="4">4-Sangat Baik</option></select>
+      <label><span class="badge-4i">Inspirational Motivation</span> Kepsek memotivasi saya coba hal baru</label>
+      <select id="g_4i_2"><option value="1">1-Kurang</option><option value="2">2-Cukup</option><option value="3">3-Baik</option><option value="4">4-Sangat Baik</option></select>
+      <label><span class="badge-4i">Intellectual Stimulation</span> Kepsek menantang cara ngajar saya</label>
+      <select id="g_4i_3"><option value="1">1-Kurang</option><option value="2">2-Cukup</option><option value="3">3-Baik</option><option value="4">4-Sangat Baik</option></select>
+      <label><span class="badge-4i">Individualized Consideration</span> Kepsek beri solusi sesuai masalah saya</label>
+      <select id="g_4i_4"><option value="1">1-Kurang</option><option value="2">2-Cukup</option><option value="3">3-Baik</option><option value="4">4-Sangat Baik</option></select>
+
+      <h3>Kondisi Sosial</h3>
+      <label>Seberapa sering Bapak/ibu saling membantu rekan guru lain terkait masalah pembelajaran/digital?</label>
+      <select id="g_kolaborasi"><option value="1">1-Tidak Pernah</option><option value="2">2-Jarang, 1x sebulan</option><option value="3">3-Kadang, 2-3x sebulan</option><option value="4">4-Sering, Tiap minggu</option><option value="5">5-Sangat Sering, hampir tiap hari</option></select>
+      <label>Ceritakan 1 contoh konkret kolaborasi Anda</label><textarea id="g_cerita_kolaborasi" rows="2"></textarea>
+
+      <div id="blokLMX">
+        <h3>Wawancara Eksploratif: KLIK-SYNC</h3>
+        <div class="lmx-item"><label>1. K - Komunikasi (Dimensi: Affect &amp; Loyalty)</label><div class="lmx-q">Bagaimana Bapak/Ibu merasakan pola komunikasi yang selama ini kita bangun terkait kendala teknologi di kelas?</div><textarea id="g_klik_k1a" rows="2"></textarea><div class="lmx-q">Apakah Bapak/Ibu merasa nyaman menyampaikan kesulitan tersebut kepada saya?</div><textarea id="g_klik_k1b" rows="2"></textarea><div class="lmx-q">Sejauh mana keterbukaan ini membantu Bapak/Ibu dalam mengatasi hambatan saat mengajar menggunakan perangkat digital?</div><textarea id="g_klik_k2" rows="2"></textarea></div>
+        <div class="lmx-item"><label>2. L - Literasi &amp; Layanan (Dimensi: Contribution)</label><div class="lmx-q">Terkait kesenjangan teknologi yang dirasakan, layanan atau dukungan konkret seperti apa yang paling Bapak/Ibu harapkan dari saya sebagai Kepala Sekolah?</div><textarea id="g_klik_l1" rows="2"></textarea><div class="lmx-q">Bagaimana pandangan Bapak/Ibu mengenai upaya literasi digital (misal: pelatihan koding KKA atau lainnya) yang selama ini kita coba jalankan?</div><textarea id="g_klik_l2" rows="2"></textarea></div>
+        <div class="lmx-item"><label>3. I - Inovasi (Dimensi: Professional Respect)</label><div class="lmx-q">Saat Bapak/Ibu mencoba berinovasi (misal: menggunakan QR Code), bagaimana Bapak/Ibu melihat respon saya sebagai pemimpin?</div><textarea id="g_klik_i1" rows="2"></textarea><div class="lmx-q">Apakah Bapak/Ibu merasa ide tersebut dihargai?</div><textarea id="g_klik_i2" rows="2"></textarea></div>
+        <div class="lmx-item"><label>4. K - Kolaborasi (Dimensi: Professional Respect)</label><div class="lmx-q">Bagaimana kita bisa bekerja sama lebih baik lagi untuk memastikan tidak ada guru yang 'tertinggal' dalam penguasaan teknologi di sekolah ini?</div><textarea id="g_klik_kol" rows="2"></textarea></div>
+        <div class="lmx-item"><label>5. SYNC - Sinkronisasi (Muara: Kompetensi Profesional)</label><div class="lmx-q">Setelah kita berdialog dan mencoba berbagai alat digital, sejauh mana Bapak/Ibu merasa kemampuan profesional Bapak/Ibu sebagai guru kini lebih 'sinkron' dengan kebutuhan siswa saat ini?</div><textarea id="g_klik_sync" rows="2"></textarea></div>
+      </div>
+      <button class="primary" onclick="submitGuru()">Kirim</button>
+      <p id="notifGuru" style="color: green; font-weight: bold; display: none;">✅ Terkirim. Total: 4</p>
+    </div>
+
+    <div id="page-dashboard" class="hidden">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <h2>Dashboard SUPER KS LMX – Kepsek</h2>
+          <button class="danger" onclick="logoutKepsek()">Keluar</button>
+        </div>
+        <div class="tab">
+          <button class="tablinks" onclick="openTab(event, &#39;rekap&#39;)">Rekap &amp; Penilaian 360°</button>
+          <button class="tablinks active" onclick="openTab(event, &#39;rekapNilai&#39;)">Rekap Nilai Akhir</button>
+          <button class="tablinks" onclick="openTab(event, &#39;builder&#39;)">Builder Topik</button>
+          <button class="tablinks" onclick="openTab(event, &#39;pengaturan&#39;)">Pengaturan</button>
+        </div>
+        <div id="rekap" class="tabcontent hidden">
+          <h3>Rekap Komparasi</h3>
+          <label>Filter Topik</label><select id="filterTopik" onchange="updateDashboard()"><option value="semua">Semua Topik</option><option value="1">Digitalisasi Pembelajaran</option><option value="2">Review RPP</option><option value="1777131819066">Kepribadian</option><option value="1777134877138">Intelektual</option></select>
+          <table id="tabelRekap"><thead><tr><th>Nama Guru</th><th>NIP</th><th>Topik</th><th>Skor Guru</th><th>4I</th><th class="skor-kepsek">Skor Kepsek</th><th>Selisih</th><th>Kolaborasi</th><th>Jawaban KLIK-SYNC</th></tr></thead><tbody><tr><td>WWWW</td><td>WWW</td><td>Digitalisasi Pembelajaran</td><td>2.00</td><td>1.00</td><td class="skor-kepsek"><select onchange="updateSkorKepsek(undefined,this.value)"><option value="0">0-Belum</option><option value="1">1-Kurang</option><option value="2">2-Cukup</option><option selected="" value="3">3-Baik</option><option value="4">4-Sangat Baik</option></select></td><td>1.00</td><td>4/5</td><td><div class="klik-sync-text" title="K1a: WWWWW
+K1b: WWWW
+K2: WWWW
+L1: WWWW
+L2: WWWW
+I1: WWWW
+I2: WWWW
+KOL: WWW
+SYNC: WWW">K1a: WWWWW
+K1b: WWWW
+K2: WWWW
+L1: WWWW
+L2: WWWW
+I1: WWWW
+I2: WWWW
+KOL: WWW
+SYNC: WWW</div></td></tr><tr><td>ABDUL</td><td>198810232022211001</td><td>Digitalisasi Pembelajaran</td><td>4.00</td><td>3.50</td><td class="skor-kepsek"><select onchange="updateSkorKepsek(1777130315291,this.value)"><option value="0">0-Belum</option><option value="1">1-Kurang</option><option value="2">2-Cukup</option><option selected="" value="3">3-Baik</option><option value="4">4-Sangat Baik</option></select></td><td>1.00</td><td>3/5</td><td><div class="klik-sync-text" title="K1a: Memaksimalkan yang ada
+K1b: merasa nyaman
+K2: transaparan dalam setiap proses pembelajaran
+L1: Memberikan perhatian dan menyediakan sarpras teknologi
+L2: cukup berhasil
+I1: termotivasi
+I2: iya, sangat dihargai
+KOL: terus tanamkan berkolaborasi satu dengan yang lain dalam memecahkan permasalahan
+SYNC: Selalu berupaya menyesuaikan dengan kondisi dan tuntutan zaman sekarang">K1a: Memaksimalkan yang ada
+K1b: merasa nyaman
+K2: transaparan dalam setiap proses pembelajaran
+L1: Memberikan perhatian...</div></td></tr><tr><td>BBBB</td><td>BBBB</td><td>Digitalisasi Pembelajaran</td><td>4.00</td><td>3.75</td><td class="skor-kepsek"><select onchange="updateSkorKepsek(1777134346429,this.value)"><option value="0">0-Belum</option><option value="1">1-Kurang</option><option value="2">2-Cukup</option><option selected="" value="3">3-Baik</option><option value="4">4-Sangat Baik</option></select></td><td>1.00</td><td>4/5</td><td><div class="klik-sync-text" title="K1a: BBBBB
+K1b: BBBB
+K2: BBB
+L1: BBBB
+L2: BBBB
+I1: BBBB
+I2: BBB
+KOL: BBB
+SYNC: BBB">K1a: BBBBB
+K1b: BBBB
+K2: BBB
+L1: BBBB
+L2: BBBB
+I1: BBBB
+I2: BBB
+KOL: BBB
+SYNC: BBB</div></td></tr><tr><td>21212121212</td><td>212122112</td><td>Intelektual</td><td>3.50</td><td>3.50</td><td class="skor-kepsek"><select onchange="updateSkorKepsek(1777135570388,this.value)"><option value="0">0-Belum</option><option value="1">1-Kurang</option><option value="2">2-Cukup</option><option selected="" value="3">3-Baik</option><option value="4">4-Sangat Baik</option></select></td><td>0.50</td><td>4/5</td><td><div class="klik-sync-text" title="K1a: 21121221
+K1b: 122212121
+K2: 21212
+L1: 212121
+L2: 21122112
+I1: 21212121
+I2: 122121
+KOL: 12212
+SYNC: 21212121">K1a: 21121221
+K1b: 122212121
+K2: 21212
+L1: 212121
+L2: 21122112
+I1: 21212121
+I2: 122121
+KOL: 12212
+SYNC: 21212121</div></td></tr></tbody></table>
+          <button class="primary" onclick="simpanPenilaianKepsek()" style="margin-top:15px;">Simpan Penilaian</button>
+          <button class="warning" onclick="exportExcel()">Download Excel</button>
+        </div>
+        <div id="rekapNilai" class="tabcontent">
+          <h3>Rekap Nilai Akhir + Rujukan 4I</h3>
+          <table id="tabelRekapNilai"><thead><tr><th>Nama</th><th>NIP</th><th>Topik</th><th>Skor Guru</th><th>Skor Kepsek</th><th>Nilai Akhir</th><th>Predikat</th><th>Rujukan 4I</th><th>Tanggal</th></tr></thead><tbody><tr><td>WWWW</td><td>WWW</td><td>Digitalisasi Pembelajaran</td><td>2.00</td><td>3</td><td><strong>2.67</strong></td><td><span class="predikat-C">Cukup</span></td><td><div class="rujukan-4i"><strong>Idealized Influence (1/4):</strong> Kepsek jadi teladan digital - ⚠️ Perlu<br><em>→ Butuh modeling</em><br><strong>Inspirational Motivation (1/4):</strong> Kepsek memotivasi coba hal baru - ⚠️ Perlu<br><em>→ Butuh dorongan</em><br><strong>Intellectual Stimulation (1/4):</strong> Kepsek menantang cara ngajar - ⚠️ Perlu<br><em>→ Butuh ide baru</em><br><strong>Individualized Consideration (1/4):</strong> Kepsek beri solusi sesuai masalah - ⚠️ Perlu<br><em>→ Butuh pendampingan</em><br><strong>Rata-rata: 1.00/4</strong></div></td><td>Invalid Date</td></tr><tr><td>ABDUL</td><td>198810232022211001</td><td>Digitalisasi Pembelajaran</td><td>4.00</td><td>3</td><td><strong>3.33</strong></td><td><span class="predikat-B">Baik</span></td><td><div class="rujukan-4i"><strong>Idealized Influence (3/4):</strong> Kepsek jadi teladan digital - ✅ Baik<br><strong>Inspirational Motivation (4/4):</strong> Kepsek memotivasi coba hal baru - ✅ Baik<br><strong>Intellectual Stimulation (3/4):</strong> Kepsek menantang cara ngajar - ✅ Baik<br><strong>Individualized Consideration (4/4):</strong> Kepsek beri solusi sesuai masalah - ✅ Baik<br><strong>Rata-rata: 3.50/4</strong></div></td><td>25/4/2026</td></tr><tr><td>BBBB</td><td>BBBB</td><td>Digitalisasi Pembelajaran</td><td>4.00</td><td>3</td><td><strong>3.33</strong></td><td><span class="predikat-B">Baik</span></td><td><div class="rujukan-4i"><strong>Idealized Influence (3/4):</strong> Kepsek jadi teladan digital - ✅ Baik<br><strong>Inspirational Motivation (4/4):</strong> Kepsek memotivasi coba hal baru - ✅ Baik<br><strong>Intellectual Stimulation (4/4):</strong> Kepsek menantang cara ngajar - ✅ Baik<br><strong>Individualized Consideration (4/4):</strong> Kepsek beri solusi sesuai masalah - ✅ Baik<br><strong>Rata-rata: 3.75/4</strong></div></td><td>25/4/2026</td></tr><tr><td>21212121212</td><td>212122112</td><td>Intelektual</td><td>3.50</td><td>3</td><td><strong>3.17</strong></td><td><span class="predikat-B">Baik</span></td><td><div class="rujukan-4i"><strong>Idealized Influence (3/4):</strong> Kepsek jadi teladan digital - ✅ Baik<br><strong>Inspirational Motivation (3/4):</strong> Kepsek memotivasi coba hal baru - ✅ Baik<br><strong>Intellectual Stimulation (4/4):</strong> Kepsek menantang cara ngajar - ✅ Baik<br><strong>Individualized Consideration (4/4):</strong> Kepsek beri solusi sesuai masalah - ✅ Baik<br><strong>Rata-rata: 3.50/4</strong></div></td><td>25/4/2026</td></tr></tbody></table>
+          <button class="warning" onclick="exportRekapNilai()" style="margin-top:15px;">Download Rekap</button>
+        </div>
+        <div id="builder" class="tabcontent hidden">
+          <h3>Builder Topik - Tambah Poin &amp; Atur Nilai</h3>
+          <div id="listTopik"><div class="builder-item">
+      <div style="display:flex;gap:8px;align-items:center">
+        <input value="Digitalisasi Pembelajaran" style="flex:1;font-weight:bold" onchange="strukturTopik[0].nama=this.value;saveData(&#39;superks_topik&#39;,strukturTopik)">
+        <label style="margin:0;white-space:nowrap"><input type="checkbox" checked="" onchange="strukturTopik[0].aktif=this.checked;saveData(&#39;superks_topik&#39;,strukturTopik)"> Aktif</label>
+        <button class="danger small" onclick="hapusTopik(0)">Hapus Topik</button>
+      </div>
+      <div style="margin-top:10px"><strong>Poin Penilaian:</strong><div style="background:#fff;padding:8px;margin:5px 0;border:1px solid #ddd;border-radius:6px;display:flex;gap:5px;align-items:center;flex-wrap:wrap">
+        <input value="Rumah Pendidikan" style="width:22%" placeholder="Nama poin" onchange="strukturTopik[0].sub[0].nama=this.value;saveData(&#39;superks_topik&#39;,strukturTopik)">
+        <select style="width:18%" onchange="strukturTopik[0].sub[0].tipe=this.value;saveData(&#39;superks_topik&#39;,strukturTopik)">
+          <option value="select">Pilihan Nilai</option>
+          <option value="checkbox" selected="">Checkbox</option>
+        </select>
+        <input value="Ruang GTK, Rapor Pendidikan, Kelas Maya, Sumber Belajar, Akun Belajar.id, Komunitas Belajar" style="width:48%" placeholder="Pilihan dipisah koma, mis: 1,2,3,4" onchange="strukturTopik[0].sub[0].opsi=this.value.split(&#39;,&#39;).map(x=&gt;x.trim());saveData(&#39;superks_topik&#39;,strukturTopik)">
+        <button class="danger small" onclick="hapusSub(0,0)">x</button>
+      </div><div style="background:#fff;padding:8px;margin:5px 0;border:1px solid #ddd;border-radius:6px;display:flex;gap:5px;align-items:center;flex-wrap:wrap">
+        <input value="Level Implementasi" style="width:22%" placeholder="Nama poin" onchange="strukturTopik[0].sub[1].nama=this.value;saveData(&#39;superks_topik&#39;,strukturTopik)">
+        <select style="width:18%" onchange="strukturTopik[0].sub[1].tipe=this.value;saveData(&#39;superks_topik&#39;,strukturTopik)">
+          <option value="select" selected="">Pilihan Nilai</option>
+          <option value="checkbox">Checkbox</option>
+        </select>
+        <input value="1-Belum Pakai, 2-Mulai Coba, 3-Berkembang, 4-Mahir, 5-Inovatif/Transformatif" style="width:48%" placeholder="Pilihan dipisah koma, mis: 1,2,3,4" onchange="strukturTopik[0].sub[1].opsi=this.value.split(&#39;,&#39;).map(x=&gt;x.trim());saveData(&#39;superks_topik&#39;,strukturTopik)">
+        <button class="danger small" onclick="hapusSub(0,1)">x</button>
+      </div><button class="primary small" onclick="tambahSub(0)">+ Tambah Poin</button></div>
+    </div><div class="builder-item">
+      <div style="display:flex;gap:8px;align-items:center">
+        <input value="Review RPP" style="flex:1;font-weight:bold" onchange="strukturTopik[1].nama=this.value;saveData(&#39;superks_topik&#39;,strukturTopik)">
+        <label style="margin:0;white-space:nowrap"><input type="checkbox" checked="" onchange="strukturTopik[1].aktif=this.checked;saveData(&#39;superks_topik&#39;,strukturTopik)"> Aktif</label>
+        <button class="danger small" onclick="hapusTopik(1)">Hapus Topik</button>
+      </div>
+      <div style="margin-top:10px"><strong>Poin Penilaian:</strong><div style="background:#fff;padding:8px;margin:5px 0;border:1px solid #ddd;border-radius:6px;display:flex;gap:5px;align-items:center;flex-wrap:wrap">
+        <input value="Kegiatan Awal" style="width:22%" placeholder="Nama poin" onchange="strukturTopik[1].sub[0].nama=this.value;saveData(&#39;superks_topik&#39;,strukturTopik)">
+        <select style="width:18%" onchange="strukturTopik[1].sub[0].tipe=this.value;saveData(&#39;superks_topik&#39;,strukturTopik)">
+          <option value="select" selected="">Pilihan Nilai</option>
+          <option value="checkbox">Checkbox</option>
+        </select>
+        <input value="1-Kurang, 2-Cukup, 3-Baik, 4-Sangat Baik" style="width:48%" placeholder="Pilihan dipisah koma, mis: 1,2,3,4" onchange="strukturTopik[1].sub[0].opsi=this.value.split(&#39;,&#39;).map(x=&gt;x.trim());saveData(&#39;superks_topik&#39;,strukturTopik)">
+        <button class="danger small" onclick="hapusSub(1,0)">x</button>
+      </div><div style="background:#fff;padding:8px;margin:5px 0;border:1px solid #ddd;border-radius:6px;display:flex;gap:5px;align-items:center;flex-wrap:wrap">
+        <input value="Kegiatan Inti" style="width:22%" placeholder="Nama poin" onchange="strukturTopik[1].sub[1].nama=this.value;saveData(&#39;superks_topik&#39;,strukturTopik)">
+        <select style="width:18%" onchange="strukturTopik[1].sub[1].tipe=this.value;saveData(&#39;superks_topik&#39;,strukturTopik)">
+          <option value="select" selected="">Pilihan Nilai</option>
+          <option value="checkbox">Checkbox</option>
+        </select>
+        <input value="1-Kurang, 2-Cukup, 3-Baik, 4-Sangat Baik" style="width:48%" placeholder="Pilihan dipisah koma, mis: 1,2,3,4" onchange="strukturTopik[1].sub[1].opsi=this.value.split(&#39;,&#39;).map(x=&gt;x.trim());saveData(&#39;superks_topik&#39;,strukturTopik)">
+        <button class="danger small" onclick="hapusSub(1,1)">x</button>
+      </div><div style="background:#fff;padding:8px;margin:5px 0;border:1px solid #ddd;border-radius:6px;display:flex;gap:5px;align-items:center;flex-wrap:wrap">
+        <input value="Kegiatan Penutup" style="width:22%" placeholder="Nama poin" onchange="strukturTopik[1].sub[2].nama=this.value;saveData(&#39;superks_topik&#39;,strukturTopik)">
+        <select style="width:18%" onchange="strukturTopik[1].sub[2].tipe=this.value;saveData(&#39;superks_topik&#39;,strukturTopik)">
+          <option value="select" selected="">Pilihan Nilai</option>
+          <option value="checkbox">Checkbox</option>
+        </select>
+        <input value="1-Kurang, 2-Cukup, 3-Baik, 4-Sangat Baik" style="width:48%" placeholder="Pilihan dipisah koma, mis: 1,2,3,4" onchange="strukturTopik[1].sub[2].opsi=this.value.split(&#39;,&#39;).map(x=&gt;x.trim());saveData(&#39;superks_topik&#39;,strukturTopik)">
+        <button class="danger small" onclick="hapusSub(1,2)">x</button>
+      </div><div style="background:#fff;padding:8px;margin:5px 0;border:1px solid #ddd;border-radius:6px;display:flex;gap:5px;align-items:center;flex-wrap:wrap">
+        <input value="Model Pembelajaran" style="width:22%" placeholder="Nama poin" onchange="strukturTopik[1].sub[3].nama=this.value;saveData(&#39;superks_topik&#39;,strukturTopik)">
+        <select style="width:18%" onchange="strukturTopik[1].sub[3].tipe=this.value;saveData(&#39;superks_topik&#39;,strukturTopik)">
+          <option value="select" selected="">Pilihan Nilai</option>
+          <option value="checkbox">Checkbox</option>
+        </select>
+        <input value="PBL, PJBL, Discovery Learning, Inkuiri, Problem Solving, Lainnya" style="width:48%" placeholder="Pilihan dipisah koma, mis: 1,2,3,4" onchange="strukturTopik[1].sub[3].opsi=this.value.split(&#39;,&#39;).map(x=&gt;x.trim());saveData(&#39;superks_topik&#39;,strukturTopik)">
+        <button class="danger small" onclick="hapusSub(1,3)">x</button>
+      </div><div style="background:#fff;padding:8px;margin:5px 0;border:1px solid #ddd;border-radius:6px;display:flex;gap:5px;align-items:center;flex-wrap:wrap">
+        <input value="Integrasi TPACK" style="width:22%" placeholder="Nama poin" onchange="strukturTopik[1].sub[4].nama=this.value;saveData(&#39;superks_topik&#39;,strukturTopik)">
+        <select style="width:18%" onchange="strukturTopik[1].sub[4].tipe=this.value;saveData(&#39;superks_topik&#39;,strukturTopik)">
+          <option value="select" selected="">Pilihan Nilai</option>
+          <option value="checkbox">Checkbox</option>
+        </select>
+        <input value="1-Tidak Ada, 2-Sedikit, 3-Cukup, 4-Kuat, 5-Sangat Kuat" style="width:48%" placeholder="Pilihan dipisah koma, mis: 1,2,3,4" onchange="strukturTopik[1].sub[4].opsi=this.value.split(&#39;,&#39;).map(x=&gt;x.trim());saveData(&#39;superks_topik&#39;,strukturTopik)">
+        <button class="danger small" onclick="hapusSub(1,4)">x</button>
+      </div><button class="primary small" onclick="tambahSub(1)">+ Tambah Poin</button></div>
+    </div><div class="builder-item">
+      <div style="display:flex;gap:8px;align-items:center">
+        <input value="Kepribadian" style="flex:1;font-weight:bold" onchange="strukturTopik[2].nama=this.value;saveData(&#39;superks_topik&#39;,strukturTopik)">
+        <label style="margin:0;white-space:nowrap"><input type="checkbox" checked="" onchange="strukturTopik[2].aktif=this.checked;saveData(&#39;superks_topik&#39;,strukturTopik)"> Aktif</label>
+        <button class="danger small" onclick="hapusTopik(2)">Hapus Topik</button>
+      </div>
+      <div style="margin-top:10px"><strong>Poin Penilaian:</strong><div style="background:#fff;padding:8px;margin:5px 0;border:1px solid #ddd;border-radius:6px;display:flex;gap:5px;align-items:center;flex-wrap:wrap">
+        <input value="Tata Bahasa" style="width:22%" placeholder="Nama poin" onchange="strukturTopik[2].sub[0].nama=this.value;saveData(&#39;superks_topik&#39;,strukturTopik)">
+        <select style="width:18%" onchange="strukturTopik[2].sub[0].tipe=this.value;saveData(&#39;superks_topik&#39;,strukturTopik)">
+          <option value="select" selected="">Pilihan Nilai</option>
+          <option value="checkbox">Checkbox</option>
+        </select>
+        <input value="1-Kurang, 2-Cukup, 3-Baik, 4-Sangat Baik" style="width:48%" placeholder="Pilihan dipisah koma, mis: 1,2,3,4" onchange="strukturTopik[2].sub[0].opsi=this.value.split(&#39;,&#39;).map(x=&gt;x.trim());saveData(&#39;superks_topik&#39;,strukturTopik)">
+        <button class="danger small" onclick="hapusSub(2,0)">x</button>
+      </div><div style="background:#fff;padding:8px;margin:5px 0;border:1px solid #ddd;border-radius:6px;display:flex;gap:5px;align-items:center;flex-wrap:wrap">
+        <input value="Perilaku Diri (Menghargai orang lain, Sopan, Santun dll)" style="width:22%" placeholder="Nama poin" onchange="strukturTopik[2].sub[1].nama=this.value;saveData(&#39;superks_topik&#39;,strukturTopik)">
+        <select style="width:18%" onchange="strukturTopik[2].sub[1].tipe=this.value;saveData(&#39;superks_topik&#39;,strukturTopik)">
+          <option value="select" selected="">Pilihan Nilai</option>
+          <option value="checkbox">Checkbox</option>
+        </select>
+        <input value="1-Kurang, 2-Cukup, 3-Baik, 4-Sangat Baik" style="width:48%" placeholder="Pilihan dipisah koma, mis: 1,2,3,4" onchange="strukturTopik[2].sub[1].opsi=this.value.split(&#39;,&#39;).map(x=&gt;x.trim());saveData(&#39;superks_topik&#39;,strukturTopik)">
+        <button class="danger small" onclick="hapusSub(2,1)">x</button>
+      </div><button class="primary small" onclick="tambahSub(2)">+ Tambah Poin</button></div>
+    </div><div class="builder-item">
+      <div style="display:flex;gap:8px;align-items:center">
+        <input value="Intelektual" style="flex:1;font-weight:bold" onchange="strukturTopik[3].nama=this.value;saveData(&#39;superks_topik&#39;,strukturTopik)">
+        <label style="margin:0;white-space:nowrap"><input type="checkbox" checked="" onchange="strukturTopik[3].aktif=this.checked;saveData(&#39;superks_topik&#39;,strukturTopik)"> Aktif</label>
+        <button class="danger small" onclick="hapusTopik(3)">Hapus Topik</button>
+      </div>
+      <div style="margin-top:10px"><strong>Poin Penilaian:</strong><div style="background:#fff;padding:8px;margin:5px 0;border:1px solid #ddd;border-radius:6px;display:flex;gap:5px;align-items:center;flex-wrap:wrap">
+        <input value="Cerdas" style="width:22%" placeholder="Nama poin" onchange="strukturTopik[3].sub[0].nama=this.value;saveData(&#39;superks_topik&#39;,strukturTopik)">
+        <select style="width:18%" onchange="strukturTopik[3].sub[0].tipe=this.value;saveData(&#39;superks_topik&#39;,strukturTopik)">
+          <option value="select" selected="">Pilihan Nilai</option>
+          <option value="checkbox">Checkbox</option>
+        </select>
+        <input value="1-Kurang, 2-Cukup, 3-Baik, 4-Sangat Baik" style="width:48%" placeholder="Pilihan dipisah koma, mis: 1,2,3,4" onchange="strukturTopik[3].sub[0].opsi=this.value.split(&#39;,&#39;).map(x=&gt;x.trim());saveData(&#39;superks_topik&#39;,strukturTopik)">
+        <button class="danger small" onclick="hapusSub(3,0)">x</button>
+      </div><div style="background:#fff;padding:8px;margin:5px 0;border:1px solid #ddd;border-radius:6px;display:flex;gap:5px;align-items:center;flex-wrap:wrap">
+        <input value="Cekatan" style="width:22%" placeholder="Nama poin" onchange="strukturTopik[3].sub[1].nama=this.value;saveData(&#39;superks_topik&#39;,strukturTopik)">
+        <select style="width:18%" onchange="strukturTopik[3].sub[1].tipe=this.value;saveData(&#39;superks_topik&#39;,strukturTopik)">
+          <option value="select" selected="">Pilihan Nilai</option>
+          <option value="checkbox">Checkbox</option>
+        </select>
+        <input value="1-Kurang, 2-Cukup, 3-Baik, 4-Sangat Baik" style="width:48%" placeholder="Pilihan dipisah koma, mis: 1,2,3,4" onchange="strukturTopik[3].sub[1].opsi=this.value.split(&#39;,&#39;).map(x=&gt;x.trim());saveData(&#39;superks_topik&#39;,strukturTopik)">
+        <button class="danger small" onclick="hapusSub(3,1)">x</button>
+      </div><button class="primary small" onclick="tambahSub(3)">+ Tambah Poin</button></div>
+    </div></div>
+          <button class="primary" onclick="tambahTopik()">+ Tambah Topik Baru</button>
+        </div>
+        <div id="pengaturan" class="tabcontent hidden"><h3>Ganti PIN</h3><input type="password" id="pinBaru" placeholder="PIN Baru"><input type="password" id="pinBaru2" placeholder="Ulangi PIN"><button class="warning" onclick="gantiPIN()">Ganti PIN</button><h3 style="margin-top:30px; color:#B71C1C;">Zona Bahaya</h3><button class="danger" onclick="hapusSemuaData()">Hapus Semua Data</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">© 2026 Kurnia Surgana - SUPER KS LMX vol.1</div>
+
+<script>
+let PIN_KEPSEK="kepsek123",dataGuru=[],strukturTopik=[],isLogin=false;
+const defaultTopik=[{id:1,nama:"Digitalisasi Pembelajaran",aktif:true,sub:[{nama:"Rumah Pendidikan",tipe:"checkbox",opsi:["Ruang GTK","Rapor Pendidikan","Kelas Maya","Sumber Belajar","Akun Belajar.id","Komunitas Belajar"]},{nama:"Level Implementasi",tipe:"select",opsi:["1-Belum Pakai","2-Mulai Coba","3-Berkembang","4-Mahir","5-Inovatif/Transformatif"]}]},{id:2,nama:"Review RPP",aktif:true,sub:[{nama:"Kegiatan Awal",tipe:"select",opsi:["1-Kurang","2-Cukup","3-Baik","4-Sangat Baik"]},{nama:"Kegiatan Inti",tipe:"select",opsi:["1-Kurang","2-Cukup","3-Baik","4-Sangat Baik"]},{nama:"Kegiatan Penutup",tipe:"select",opsi:["1-Kurang","2-Cukup","3-Baik","4-Sangat Baik"]},{nama:"Model Pembelajaran",tipe:"select",opsi:["PBL","PJBL","Discovery Learning","Inkuiri","Problem Solving","Lainnya"]},{nama:"Integrasi TPACK",tipe:"select",opsi:["1-Tidak Ada","2-Sedikit","3-Cukup","4-Kuat","5-Sangat Kuat"]}]}];
+function saveData(k,d){localStorage.setItem(k,JSON.stringify(d))} function loadData(k,v){const d=localStorage.getItem(k);return d?JSON.parse(d):v}
+function loadAllData(){dataGuru=loadData('superks_guru',[]);strukturTopik=loadData('superks_topik',defaultTopik);PIN_KEPSEK=loadData('superks_pin',"kepsek123")}
+function showPage(p){document.querySelectorAll('[id^="page-"]').forEach(e=>e.classList.add('hidden'));document.getElementById('page-'+p).classList.remove('hidden');if(p==='guru')initFormGuru();if(p==='dashboard')initDashboard()}
+function cekLogin(){isLogin?showPage('dashboard'):showPage('login')}
+function loginKepsek(){const pin=document.getElementById('pinKepsek').value;if(pin===PIN_KEPSEK){isLogin=true;document.getElementById('loginError').innerText='';showPage('dashboard')}else{document.getElementById('loginError').innerText='PIN Salah!'}document.getElementById('pinKepsek').value=''}
+function logoutKepsek(){isLogin=false;showPage('guru')}
+function openTab(e,t){document.querySelectorAll('.tabcontent').forEach(el=>el.classList.add('hidden'));document.querySelectorAll('.tablinks').forEach(el=>el.classList.remove('active'));document.getElementById(t).classList.remove('hidden');e.currentTarget.classList.add('active');if(t==='rekapNilai')renderRekapNilaiAkhir()}
+function initFormGuru(){const s=document.getElementById('g_topik');s.innerHTML='<option value="">-- Pilih Topik Review --</option>';strukturTopik.filter(t=>t.aktif).forEach(t=>{s.innerHTML+=`<option value="${t.id}">${t.nama}</option>`})}
+function renderFormGuru(){const id=document.getElementById('g_topik').value;const t=strukturTopik.find(x=>x.id==id);const d=document.getElementById('formDinamisGuru');if(!t){d.innerHTML='';return}let h=`<h3>Form: ${t.nama}</h3>`;t.sub.forEach((s,i)=>{h+=`<label>${s.nama}</label>`;if(s.tipe==='select'){h+=`<select id="dinamis_${i}">`;s.opsi.forEach(o=>h+=`<option value="${o}">${o}</option>`);h+=`</select>`}else{h+=`<div class="checkbox-group">`;s.opsi.forEach((o,j)=>h+=`<label><input type="checkbox" id="dinamis_${i}_${j}" value="${o}"> ${o}</label>`);h+=`</div>`}});d.innerHTML=h}
+function submitGuru(){const id=document.getElementById('g_topik').value;const t=strukturTopik.find(x=>x.id==id);const n=document.getElementById('g_nama').value.trim();if(!n||!t){alert('Nama dan Topik wajib');return}let j={id:Date.now(),nama:n,nip:document.getElementById('g_nip').value,kelas:document.getElementById('g_kelas').value,topik:t.nama,topikId:t.id,waktu:new Date().toISOString(),detail:{},detailNilai:{},kolaborasi:+document.getElementById('g_kolaborasi').value,cerita_kolaborasi:document.getElementById('g_cerita_kolaborasi').value,skorKepsek:0,skor4i_1:+g_4i_1.value,skor4i_2:+g_4i_2.value,skor4i_3:+g_4i_3.value,skor4i_4:+g_4i_4.value,klik_k1a:g_klik_k1a.value,klik_k1b:g_klik_k1b.value,klik_k2:g_klik_k2.value,klik_l1:g_klik_l1.value,klik_l2:g_klik_l2.value,klik_i1:g_klik_i1.value,klik_i2:g_klik_i2.value,klik_kol:g_klik_kol.value,klik_sync:g_klik_sync.value};let tot=0,jm=0;t.sub.forEach((s,i)=>{if(s.tipe==='select'){const e=document.getElementById(`dinamis_${i}`);if(e){j.detail[s.nama]=e.value;const num=parseInt(e.value);j.detailNilai[s.nama]=isNaN(num)?0:num;if(!isNaN(num)){tot+=num;jm++}}}else{j.detail[s.nama]=s.opsi.filter((o,idx)=>document.getElementById(`dinamis_${i}_${idx}`)?.checked);j.detailNilai[s.nama]=j.detail[s.nama].length}});j.skorGuru=jm?(tot/jm).toFixed(2):"0";j.skor4i_avg=((j.skor4i_1+j.skor4i_2+j.skor4i_3+j.skor4i_4)/4).toFixed(2);dataGuru.push(j);saveData('superks_guru',dataGuru);notifGuru.style.display='block';notifGuru.innerText='✅ Terkirim. Total: '+dataGuru.length;document.querySelectorAll('#page-guru input, #page-guru textarea, #page-guru select').forEach(e=>e.value='');formDinamisGuru.innerHTML='';setTimeout(()=>notifGuru.style.display='none',2000)}
+function initDashboard(){const f=document.getElementById('filterTopik');f.innerHTML='<option value="semua">Semua Topik</option>';strukturTopik.forEach(t=>f.innerHTML+=`<option value="${t.id}">${t.nama}</option>`);updateDashboard();renderBuilder()}
+function hitungNilaiAkhir(g){const sg=parseFloat(g.skorGuru);return g.skorKepsek==0?sg.toFixed(2):((sg+g.skorKepsek*2)/3).toFixed(2)}
+function getPredikat(n){n=parseFloat(n);return n>=3.5?"Amat Baik":n>=2.75?"Baik":n>=2?"Cukup":"Kurang"}
+function getPredikatClass(n){n=parseFloat(n);return n>=3.5?"predikat-A":n>=2.75?"predikat-B":n>=2?"predikat-C":"predikat-K"}
+function getRujukan4I(g){const m={1:{n:"Idealized Influence",d:"Kepsek jadi teladan digital",s:"Butuh modeling"},2:{n:"Inspirational Motivation",d:"Kepsek memotivasi coba hal baru",s:"Butuh dorongan"},3:{n:"Intellectual Stimulation",d:"Kepsek menantang cara ngajar",s:"Butuh ide baru"},4:{n:"Individualized Consideration",d:"Kepsek beri solusi sesuai masalah",s:"Butuh pendampingan"}};let h='<div class="rujukan-4i">';for(let i=1;i<=4;i++){const sk=g['skor4i_'+i];const inf=m[i];h+=`<strong>${inf.n} (${sk}/4):</strong> ${inf.d} - ${sk>=3?'✅ Baik':'⚠️ Perlu'}${sk<3?`<br><em>→ ${inf.s}</em>`:''}<br>`}return h+`<strong>Rata-rata: ${g.skor4i_avg}/4</strong></div>`}
+function updateDashboard(){const f=document.getElementById('filterTopik').value;const tb=document.querySelector('#tabelRekap tbody');tb.innerHTML='';dataGuru.filter(g=>f==='semua'||g.topikId==f).forEach(g=>{const sel=Math.abs(parseFloat(g.skorGuru)-g.skorKepsek).toFixed(2);const ks=`K1a: ${g.klik_k1a||'-'}\nK1b: ${g.klik_k1b||'-'}\nK2: ${g.klik_k2||'-'}\nL1: ${g.klik_l1||'-'}\nL2: ${g.klik_l2||'-'}\nI1: ${g.klik_i1||'-'}\nI2: ${g.klik_i2||'-'}\nKOL: ${g.klik_kol||'-'}\nSYNC: ${g.klik_sync||'-'}`;tb.innerHTML+=`<tr><td>${g.nama}</td><td>${g.nip||'-'}</td><td>${g.topik}</td><td>${g.skorGuru}</td><td>${g.skor4i_avg}</td><td class="skor-kepsek"><select onchange="updateSkorKepsek(${g.id},this.value)"><option value="0">0-Belum</option><option ${g.skorKepsek==1?'selected':''} value="1">1-Kurang</option><option ${g.skorKepsek==2?'selected':''} value="2">2-Cukup</option><option ${g.skorKepsek==3?'selected':''} value="3">3-Baik</option><option ${g.skorKepsek==4?'selected':''} value="4">4-Sangat Baik</option></select></td><td>${sel}</td><td>${g.kolaborasi}/5</td><td><div class="klik-sync-text" title="${ks.replace(/"/g,'&quot;')}">${ks.substring(0,120)}${ks.length>120?'...':''}</div></td></tr>`})}
+function updateSkorKepsek(id,v){const g=dataGuru.find(x=>x.id===id);if(g){g.skorKepsek=+v;saveData('superks_guru',dataGuru)}}
+function simpanPenilaianKepsek(){saveData('superks_guru',dataGuru);alert('Penilaian tersimpan')}
+function renderRekapNilaiAkhir(){const tb=document.querySelector('#tabelRekapNilai tbody');tb.innerHTML='';dataGuru.forEach(g=>{const na=hitungNilaiAkhir(g);tb.innerHTML+=`<tr><td>${g.nama}</td><td>${g.nip||'-'}</td><td>${g.topik}</td><td>${g.skorGuru}</td><td>${g.skorKepsek||'Belum'}</td><td><strong>${na}</strong></td><td><span class="${getPredikatClass(na)}">${getPredikat(na)}</span></td><td>${getRujukan4I(g)}</td><td>${new Date(g.waktu).toLocaleDateString('id-ID')}</td></tr>`})}
+function exportRekapNilai(){const d=dataGuru.map(g=>({'Nama':g.nama,'NIP':g.nip,'Topik':g.topik,'Nilai Akhir':hitungNilaiAkhir(g),'Predikat':getPredikat(hitungNilaiAkhir(g)),'II':g.skor4i_1,'IM':g.skor4i_2,'IS':g.skor4i_3,'IC':g.skor4i_4}));const ws=XLSX.utils.json_to_sheet(d);const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"Rekap");XLSX.writeFile(wb,"Rekap_Nilai_Akhir.xlsx")}
+function exportExcel(){const d=dataGuru.map(g=>({'Nama':g.nama,'Topik':g.topik,'SkorGuru':g.skorGuru,'SkorKepsek':g.skorKepsek}));const ws=XLSX.utils.json_to_sheet(d);const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"Data");XLSX.writeFile(wb,"Data_LMX.xlsx")}
+
+// BUILDER YANG DITAMBAHKAN - HANYA INI YANG BARU
+function renderBuilder(){
+  const div=document.getElementById('listTopik'); div.innerHTML='';
+  strukturTopik.forEach((t,i)=>{
+    let subs=''; t.sub.forEach((s,j)=>{
+      subs+=`<div style="background:#fff;padding:8px;margin:5px 0;border:1px solid #ddd;border-radius:6px;display:flex;gap:5px;align-items:center;flex-wrap:wrap">
+        <input value="${s.nama}" style="width:22%" placeholder="Nama poin" onchange="strukturTopik[${i}].sub[${j}].nama=this.value;saveData('superks_topik',strukturTopik)">
+        <select style="width:18%" onchange="strukturTopik[${i}].sub[${j}].tipe=this.value;saveData('superks_topik',strukturTopik)">
+          <option value="select" ${s.tipe==='select'?'selected':''}>Pilihan Nilai</option>
+          <option value="checkbox" ${s.tipe==='checkbox'?'selected':''}>Checkbox</option>
+        </select>
+        <input value="${s.opsi.join(', ')}" style="width:48%" placeholder="Pilihan dipisah koma, mis: 1,2,3,4" onchange="strukturTopik[${i}].sub[${j}].opsi=this.value.split(',').map(x=>x.trim());saveData('superks_topik',strukturTopik)">
+        <button class="danger small" onclick="hapusSub(${i},${j})">x</button>
+      </div>`;
+    });
+    div.innerHTML+=`<div class="builder-item">
+      <div style="display:flex;gap:8px;align-items:center">
+        <input value="${t.nama}" style="flex:1;font-weight:bold" onchange="strukturTopik[${i}].nama=this.value;saveData('superks_topik',strukturTopik)">
+        <label style="margin:0;white-space:nowrap"><input type="checkbox" ${t.aktif?'checked':''} onchange="strukturTopik[${i}].aktif=this.checked;saveData('superks_topik',strukturTopik)"> Aktif</label>
+        <button class="danger small" onclick="hapusTopik(${i})">Hapus Topik</button>
+      </div>
+      <div style="margin-top:10px"><strong>Poin Penilaian:</strong>${subs}<button class="primary small" onclick="tambahSub(${i})">+ Tambah Poin</button></div>
+    </div>`;
+  });
+}
+function tambahSub(i){const nama=prompt('Nama poin penilaian:');if(!nama)return;const tipe=confirm('OK = Pilihan Nilai, Cancel = Checkbox')?'select':'checkbox';const opsi=tipe==='select'?['1-Kurang','2-Cukup','3-Baik','4-Sangat Baik']:['Ya','Tidak'];strukturTopik[i].sub.push({nama,tipe,opsi});saveData('superks_topik',strukturTopik);renderBuilder()}
+function hapusSub(i,j){if(confirm('Hapus poin ini?')){strukturTopik[i].sub.splice(j,1);saveData('superks_topik',strukturTopik);renderBuilder()}}
+function tambahTopik(){const nama=prompt('Nama Topik Baru:');if(!nama)return;strukturTopik.push({id:Date.now(),nama,aktif:true,sub:[{nama:"Poin 1",tipe:"select",opsi:["1","2","3","4"]}]});saveData('superks_topik',strukturTopik);renderBuilder();initFormGuru()}
+function hapusTopik(i){if(confirm('Hapus topik ini?')){strukturTopik.splice(i,1);saveData('superks_topik',strukturTopik);renderBuilder();initFormGuru()}}
+function gantiPIN(){const p1=pinBaru.value,p2=pinBaru2.value;if(p1.length<6||p1!==p2)return alert('PIN tidak valid');PIN_KEPSEK=p1;saveData('superks_pin',p1);alert('PIN diganti');pinBaru.value='';pinBaru2.value=''}
+function hapusSemuaData(){if(confirm('Hapus semua data guru?')){dataGuru=[];saveData('superks_guru',[]);updateDashboard();renderRekapNilaiAkhir()}}
+
+loadAllData();initFormGuru();showPage('guru');
+</script>
+
+</body></html>
